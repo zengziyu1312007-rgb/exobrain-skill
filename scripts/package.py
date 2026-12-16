@@ -35,7 +35,7 @@ def write_zip(path, files):
         raise ValueError(f"Output already exists: {path}")
     with zipfile.ZipFile(path, "x", compression=zipfile.ZIP_DEFLATED, strict_timestamps=False) as archive:
         for name, data in sorted(files.items()):
-            info = zipfile.ZipInfo(name, date_time=(2026, 11, 10, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 16, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data)

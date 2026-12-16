@@ -17,4 +17,4 @@
 
 组织资料先核对能否用于所选工具和位置；必要时只留脱敏总结与原系统引用。个人偏好不能覆盖正式制度。
 
-工作与生活可共用入口，权限不共用。分享时从获准工作材料另做净稿，检查私人记录，不直接分享整个外脑。本项目不提供企业多人权限系统。
+工作与生活可共用入口，权限不共用。分享时从获准工作材料另做净稿，检查私人记录，不直接分享整个外脑。本模块聚焦个人外脑；共用同一阅读范围的小组协作可接 [team-knowledge-base](https://github.com/zengziyu1312007-rgb/team-knowledge-base)，多部门与跨项目分权可接 [enterprise-knowledge-base](https://github.com/zengziyu1312007-rgb/enterprise-knowledge-base)，内容选题与分镜复盘可接 [content-production-workflow](https://github.com/zengziyu1312007-rgb/content-production-workflow)。

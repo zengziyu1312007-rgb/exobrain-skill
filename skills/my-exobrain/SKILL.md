@@ -56,6 +56,7 @@ description: 初始化或维护用户自己的文件式外脑，按真实需求�
 - 支持纠错、暂停记忆和删除；删除优先于历史留存，不在日志重记被删正文。无法清理的历史或服务端副本明确说明。
 - 不诊断或给人格贴标签。医疗、法律、财务等专业判断由人承担，必要时寻求合适的专业帮助。
 
-## 可选能力
+## 可选能力与团队进阶
 
-遇到复杂选择时，可使用已安装的 `exobrain-council`；Claude账号异常可使用已安装的 `claude-account-safety`。当前技能不依赖这些模块，不默认安装或每次调用。它们使用同一份获准背景，实际记录沿用用户外脑原结构。
+- 随手收集的文章链接、语音会议转录和项目复盘，可使用已安装的 `exobrain-intake` 按三条管线过滤沉淀；复杂选择可使用 `exobrain-council`；Claude账号异常可使用 `claude-account-safety`。当前技能不依赖这些模块，不默认安装或每次调用；它们使用同一份获准背景，实际记录沿用用户外脑原结构。
+- 本技能面向个人外脑。需要多人协作或专项产线时，按规模切换对应开源 Skill：共用同一阅读范围的团队知识库用 [team-knowledge-base](https://github.com/zengziyu1312007-rgb/team-knowledge-base)，多部门与跨项目分权的企业外脑用 [enterprise-knowledge-base](https://github.com/zengziyu1312007-rgb/enterprise-knowledge-base)，从选题到分镜出片与七天复盘用 [content-production-workflow](https://github.com/zengziyu1312007-rgb/content-production-workflow)。

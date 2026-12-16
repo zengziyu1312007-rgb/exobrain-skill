@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "repository": "https://github.com/zengziyu1312007-rgb/exobrain-skill",
   "categories": [
     {
@@ -25,12 +25,22 @@
     {
       "name": "my-exobrain",
       "title": "我的外脑",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": [
         "core"
       ],
       "path": "skills/my-exobrain",
-      "summary": "初始化、记录、找回、纠错与复盘"
+      "summary": "初始化、记录、找回、入口防膨胀、纠错与方法沉淀"
+    },
+    {
+      "name": "exobrain-intake",
+      "title": "外脑收件箱",
+      "version": "0.1.0",
+      "category": [
+        "core"
+      ],
+      "path": "skills/exobrain-intake",
+      "summary": "外部文章、语音会议转录与复盘的三管线过滤沉淀"
     },
     {
       "name": "exobrain-council",

@@ -4,7 +4,7 @@
 
 | 层 | 责任 | 当前实现 |
 |---|---|---|
-| 外脑核心 | 认识使用者、约定范围、完成任务、积累与找回 | `my-exobrain` |
+| 外脑核心 | 认识使用者、约定范围、过滤沉淀外部输入、积累与找回 | `my-exobrain`、`exobrain-intake` |
 | 名人方法论 | 把不同人物的方法应用到同一组事实，比较分歧 | `exobrain-council`，24位方法卡、七个职能团 |
 | 日常工具 | 处理具体任务，按平台或场景细分 | 账号安全 → `claude-account-safety` |
 
@@ -36,3 +36,11 @@
 4. 发布时由打包器按目录自动生成单技能 ZIP 与完整项目 ZIP。
 
 个人背景、客户数据、凭证与实际账号事件始终不进入本公开项目。
+
+## 团队与组织级扩展边界
+
+本仓库专注**个人外脑**。当使用场景从一人扩展到多人时，资料归属、审核流与访问边界发生质变，分拆在独立仓库维护：
+
+- 共用同一阅读范围的单团队：使用 [team-knowledge-base](https://github.com/zengziyu1312007-rgb/team-knowledge-base)（候选暂存、负责人核准、版本时间线与过期体检）。
+- 多部门、跨项目分权企业：使用 [enterprise-knowledge-base](https://github.com/zengziyu1312007-rgb/enterprise-knowledge-base)（公司／部门／项目／外部参考分级、冲突并列与撤权演练）。
+- 内容选题、分镜画布与发布七天复盘：使用 [content-production-workflow](https://github.com/zengziyu1312007-rgb/content-production-workflow)。

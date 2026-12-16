@@ -9,6 +9,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "skills" / "my-exobrain"
+TARGET_DIRS = {
+    "codex": ".agents",
+    "codex-home": ".codex",
+    "claude": ".claude",
+}
 
 
 def skill_sources():
@@ -56,16 +61,31 @@ def install(destination, dry_run=False, skill="my-exobrain"):
     return "preview" if dry_run else "installed", target
 
 
+def install_all(skills_root, dry_run=False):
+    root_path = Path(skills_root).expanduser().absolute()
+    results = []
+    for name in skill_sources():
+        status, target = install(root_path / name, dry_run=dry_run, skill=name)
+        results.append((status, target))
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", choices=("codex", "claude"), default="codex")
+    parser.add_argument("--target", choices=tuple(TARGET_DIRS), default="codex")
     parser.add_argument("--skill", choices=tuple(skill_sources()), default="my-exobrain")
-    parser.add_argument("--dest", help="自定义完整技能目录（不是个人外脑目录）")
+    parser.add_argument("--all", action="store_true", help="一次安装全部模块")
+    parser.add_argument("--dest", help="自定义完整技能目录（配合 --all 时为上级 skills 目录）")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    default = Path.home() / (".agents" if args.target == "codex" else ".claude") / "skills" / args.skill
+    default_root = Path.home() / TARGET_DIRS[args.target] / "skills"
     try:
-        status, destination = install(args.dest or default, args.dry_run, args.skill)
+        if args.all:
+            outcomes = install_all(args.dest or default_root, args.dry_run)
+            for status, destination in outcomes:
+                print(f"{status}: {destination}")
+            return 0
+        status, destination = install(args.dest or (default_root / args.skill), args.dry_run, args.skill)
     except (ValueError, OSError) as error:
         print(f"停止：{error}", file=sys.stderr)
         return 1

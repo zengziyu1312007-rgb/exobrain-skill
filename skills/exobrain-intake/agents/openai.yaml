@@ -1,0 +1,4 @@
+interface:
+  display_name: "外脑·收件箱"
+  short_description: "将随手丢进外脑的文章链接、会议转录与项目复盘按三条管线过滤沉淀"
+  default_prompt: "用 $exobrain-intake 帮我处理外脑收件箱里的材料，区分事实与判断后沉淀到对应主题。"

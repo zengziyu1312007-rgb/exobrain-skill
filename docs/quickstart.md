@@ -42,11 +42,11 @@ python3 scripts/install.py --target codex --dry-run
 python3 scripts/install.py --target codex
 ```
 
-可选模块：`python3 scripts/install.py --target codex --skill exobrain-council` 或 `--skill claude-account-safety`。默认只安装外脑核心。
+可选模块：`python3 scripts/install.py --target codex --skill exobrain-intake`、`--skill exobrain-council` 或 `--skill claude-account-safety`；也可传 `--all` 一次安装全部模块。默认只安装外脑核心。
 
-Claude Code 将 `codex` 改成 `claude`。安装器只复制本项目完整技能并校验内容；同内容再次安装会返回 already-installed，不同内容则停止保留旧版。
+目标工具选择：`--target codex` 安装到 `~/.agents/skills`，`--target codex-home` 安装到 `~/.codex/skills`，`--target claude` 安装到 `~/.claude/skills`。安装器只复制本项目完整技能并校验内容；同内容再次安装会返回 already-installed，不同内容则停止保留旧版。
 
-自定义工具路径：`python3 scripts/install.py --dest /实际路径/skills/my-exobrain`。目标是完整技能目录，不是个人记录目录。不要只复制 SKILL.md，scripts、references、assets 也需要保留。
+WorkBuddy 或其他支持本地技能文件夹的工具：`python3 scripts/install.py --dest /实际路径/skills/my-exobrain`（或配合 `--all --dest /实际路径/skills`），也可直接把 `skills/` 下对应目录拖入工具的技能文件夹。目标是完整技能目录，不是个人记录目录。不要只复制 SKILL.md，scripts、references、assets 也需要保留。
 
 不运行安装器也可手工复制 `skills/my-exobrain` 整个文件夹到工具的技能目录。更新时先检查旧版是否有自定义内容，备份后再有意识地替换，安装器不会强制覆盖。
 
@@ -59,7 +59,13 @@ python3 skills/my-exobrain/scripts/init_brain.py ~/my-exobrain --mode both --dry
 python3 skills/my-exobrain/scripts/init_brain.py ~/my-exobrain --mode both
 ```
 
-然后在 `~/my-exobrain` 打开文件助手，按 README 的启动话术开始访谈。脚本不向你提问，也不写个人背景；个性化由助手在获准后完成。
+然后可在外脑目录补建可选的收件箱文件夹（不覆盖已有文件）：
+
+```bash
+python3 skills/exobrain-intake/scripts/init_inbox.py ~/my-exobrain
+```
+
+接着在 `~/my-exobrain` 打开文件助手，按 README 的启动话术开始访谈。脚本不向你提问，也不写个人背景；个性化由助手在获准后完成。
 
 已有外脑就直接让助手读原规则和索引，保留已有结构。不要重跑脚本覆盖，也不需要迁移整个历史目录。要从工作扩展到生活时补必要目录和索引即可。
 
